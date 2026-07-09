@@ -15,7 +15,6 @@ largest_stocks = stocks.nlargest(num_stocks,"Volume")
 
 #make volume column human readable 
 largest_stocks["Volume"] = round(largest_stocks["Volume"]/1_000_000,1)
-print(largest_stocks)
 
 # instantiate dash server
 app = Dash()
@@ -58,5 +57,5 @@ app.layout = html.Div([
 ])
 
 # run the server
-app.run(debug=True)
+app.run(debug=True, host='0.0.0.0', port=1000)
 
